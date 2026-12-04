@@ -29,7 +29,7 @@ dependencies = [
     "simplematch",
     "quebra_frases>=0.3.7",
     "ovos-date-parser",
-    "chronologia>=0.35.14a1",
+    "chronologia>=0.37.1a1",
     "numtag>=0.15.10a1",
     "stopwordsiso>=0.6.1",
     "ahocorasick-ner>=0.1.1",

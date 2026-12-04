@@ -106,10 +106,6 @@ def test_written_number(lang, text, value, number):
     assert [(e.value, e.data["number"]) for e in found] == [(value, number)]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="https://github.com/TigreGotico/chronologia/issues/1215",
-)
 def test_day_word_of_a_date_is_no_duration():
     assert _entities("no dia 5 de dezembro", "pt-pt", "duration") == []
 
