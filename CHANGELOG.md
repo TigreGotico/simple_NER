@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.2a3](https://github.com/TigreGotico/simple_NER/tree/0.9.2a3) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.2a2...0.9.2a3)
+
+**Merged pull requests:**
+
+- test: remove the chronologia\#1215 xfail, raise chronologia floor to 0.37.1a1 [\#29](https://github.com/TigreGotico/simple_NER/pull/29) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.2a2](https://github.com/TigreGotico/simple_NER/tree/0.9.2a2) (2026-11-19)
 
 [Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.2a1...0.9.2a2)
