@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.3a1](https://github.com/TigreGotico/simple_NER/tree/0.9.3a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.2a4...0.9.3a1)
+
+**Merged pull requests:**
+
+- fix\(deps\): raise the ovos-plugin-manager floor above the pkg\_resources import [\#20](https://github.com/TigreGotico/simple_NER/pull/20) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.2a4](https://github.com/TigreGotico/simple_NER/tree/0.9.2a4) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.2a3...0.9.2a4)
