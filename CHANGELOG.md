@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.2a4](https://github.com/TigreGotico/simple_NER/tree/0.9.2a4) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.2a3...0.9.2a4)
+
+**Merged pull requests:**
+
+- build: chronologia floor at what ovos-date-parser needs [\#30](https://github.com/TigreGotico/simple_NER/pull/30) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.2a3](https://github.com/TigreGotico/simple_NER/tree/0.9.2a3) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.2a2...0.9.2a3)
