@@ -57,7 +57,7 @@ hashtag [('hashtag', '#OpenSource')]
 | `temporal`, `datetime`, `duration` | `TemporalNER` | `relative_date`, `duration` | `anchor_date`, `extract_datetime`, `extract_duration`, `confidence`, `lang` | date or duration fields and `spoken` |
 | `numbers`, `written_numbers` | `NumberNER` | `written_number` | `ordinals`, `short_scale`, `case_sensitive`, `confidence`, `lang` | `number`, `start`, `end` |
 | `date`, `dates` | `DateAnnotator` | `date` | `confidence`, `prefer_us_format`, `lang` | `year`, `month`, `day`, `format`, `start`, `end` |
-| `lookup`, `wordlist` | `LookUpNER` | your labels | `lang`, `case_sensitive`, `confidence`, `label_confidence` | `source`, `language`, `start`, `end` |
+| `lookup`, `wordlist` | `LookUpNER` | names of the built-in lists, and your labels | `lang`, `case_sensitive`, `confidence`, `label_confidence` | `source`, `language`, `start`, `end` |
 
 `list_available_annotators()` prints the names. The names `datetime` and `duration` make the same object as `temporal`.
 The modules also export `DateTimeNER` and `TimedeltaNER` for `TemporalNER`, and `CitiesNER` for `LocationNER`.
@@ -73,13 +73,86 @@ The modules also export `DateTimeNER` and `TimedeltaNER` for `TemporalNER`, and 
 - Without `anchor_date`, `temporal` counts from the time when you make the annotator.
 - `numbers` does not return digits.
 - `currency` can cut a written name short: it returns `20 eur` for `20 euros`.
-- `lookup` starts with no words. Add them with `add_wordlist(label, words)` or `add_word(label, word)`.
+- `lookup` starts with the word lists of its language, the `.entity` files in `simple_NER/res/<lang>/`. The label is the file name, such as `color` or `animal`.
+  `loaded_types` lists the labels. Change them with `add_wordlist(label, words)`, `add_word(label, word)` and `remove_wordlist(label)`.
+- `locations` compares with case, so it does not find `lisbon`. `lowercase=True` does not change that. It only lowers the confidence to 0.75.
+- `label_confidence` of `locations` and `lookup` is a dictionary of label and confidence, such as `{"City": 0.6}`. Other labels keep `confidence`.
 
 ## Languages
 
 Only `temporal`, `numbers`, `date`, `lookup` and `email` accept `lang`. The default is `en-us`.
-`phone`, `currency` and `organization` read the pattern files of the English folder in `simple_NER/locale/`.
-The other folders there are not reachable through the constructor.
+`phone`, `currency` and `organization` read the pattern files of the English folder in `simple_NER/locale/`,
+and their constructors give no way to select another folder. Some annotators read more than English with their defaults:
+
+```python
+from simple_NER.annotators.factory import get_annotator
+
+def show(name, text, **arguments):
+    print([e.value for e in get_annotator(name, **arguments).extract_entities(text)])
+
+show("lookup", "der Hund ist blau", lang="de-DE")
+show("date", "12 mars 1990, 5 maio 2001")
+show("date", "12 März 1990, 5 maio 2001", lang="de-DE")
+show("currency", "paguei 5 libras")
+show("organization", "Siemens GmbH")
+show("hashtag", "#тег #标签")
+```
+
+```text
+['Hund', 'blau']
+['12 mars 1990', '5 maio 2001']
+['12 März 1990']
+['5 libras']
+['Siemens GmbH']
+['#тег', '#标签']
+```
+
+- `date` with `en-us` knows the month names of English, Spanish, French, German, Portuguese, Italian and Dutch.
+  With another `lang`, it reads only the names in `simple_NER/locale/<lang>/date_months.txt`.
+  For a `lang` outside these seven languages, a month name that is not in `DateAnnotator.MONTHS`, such as the Polish `marca`, raises `TypeError`.
+- `currency` knows some written currency names of the same languages, such as `libras`.
+- `organization` knows company forms and school names of several languages, such as `GmbH` and `Universidade`.
+- `hashtag` accepts the letters of any script.
+
+## Pattern files
+
+The folder `simple_NER/locale/` has one folder for each base language code. A `lang` of `pt-BR` reads `pt`.
+The functions of `simple_NER.utils.locale` read the files:
+
+| File | Content | Function |
+| :--- | :--- | :--- |
+| `<name>.rx` | One regular expression on each line. | `load_rx(name, lang)` |
+| `<name>.intent` | One template on each line, such as `{amount} euros`. | `load_intents(name, lang)` |
+| `<name>.txt` | One word on each line. | `load_wordlist(name, lang)` |
+
+```python
+from simple_NER.utils.locale import intent_to_regex, load_intents, load_rx, load_wordlist
+
+print(len(load_rx("phone", "pt-BR")))
+print(load_wordlist("date_months", "pt-PT")[:3])
+print(load_intents("currency", "pt")[0].search("custa 5 euros").groupdict())
+print(intent_to_regex("send {amount} to {name} now").search("send 50 euros to Alice now").groupdict())
+```
+
+```text
+2
+['janeiro', 'fevereiro', 'março']
+{'amount': 'custa 5'}
+{'amount': '50 euros', 'name': 'Alice'}
+```
+
+`intent_to_regex(template)` turns one template into a regular expression with a named group for each `{name}`.
+A group at the start of a template also takes the words before the amount, as in `custa 5`. A group at the end holds one character.
+Empty lines and lines that start with `#` are skipped. An expression that does not compile is skipped with no message.
+When the language has no such file, the function reads the English one. When English has none, it returns an empty list.
+
+To add a language:
+
+1. Make `simple_NER/locale/<lang>/` in a clone of the repository, with the base code of the language.
+2. Add the files that differ from English, such as `date_months.txt`.
+3. For `date`, add each month name to `DateAnnotator.MONTHS` too, because the number of the month comes from there.
+4. For `lookup`, add `.entity` files to `simple_NER/res/<lang>/`, one word on each line.
+5. Give `lang` to the annotator. In your own annotator, `self._load_rx(name)` and `self._load_intents(name)` of `BaseAnnotator` read the files for its `lang`.
 
 ---
 [Home](index.md) · [Pipelines and custom rules →](pipeline.md)

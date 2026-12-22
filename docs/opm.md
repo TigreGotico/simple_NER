@@ -55,10 +55,11 @@ Add the plugin to `mycroft.conf`:
 | :--- | :--- | :--- |
 | `annotators` | `email`, `names`, `locations`, `temporal`, `numbers` | Factory names to run. |
 | `confidence_threshold` | 0.5 | Entities under this value are dropped. |
-| `lang` | `en-us` | Used when the session has no language. |
+| `lang` | `en-us` | Used when the matched intent carries no session. The language of the intent session comes first. |
 
 **Set `annotators`.** The plugin gives `lang` to each annotator. Only `email`, `temporal`, `numbers`, `date` and `lookup` accept it.
-With any other name in the list, the default list included, the plugin logs an error and adds nothing.
+With another factory name in the list, such as `phone` or `names`, the plugin logs an error and adds nothing.
+The default list holds `names` and `locations`, so it adds nothing. The plugin skips a name that the factory does not know, with a warning.
 
 The keys in `match_data` are `email`, `person`, `location`, `date_time`, `duration`, `number`, `organization`, `url`, `phone` and `currency`.
 A type with no entry in that list keeps its lower-case name. The first entity of a key stays, and a key that the intent has is not changed.
