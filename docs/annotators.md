@@ -108,7 +108,7 @@ show("hashtag", "#тег #标签")
 ```
 
 - `date` with exactly `en-us`, the default, knows the month names of English, Spanish, French, German, Portuguese, Italian and Dutch.
-  Any other `lang`, `en-US` included, reads only the names in `simple_NER/locale/<lang>/date_months.txt`. OVOS sessions send `en-US`, so the OVOS plugin reads only English month names there.
+  Any other `lang`, `en-US` included, reads only the names in `simple_NER/locale/<lang>/date_months.txt`.
   For a `lang` outside these seven languages, a month name that is not in `DateAnnotator.MONTHS`, such as the Polish `marca`, raises `TypeError`.
 - `currency` knows some written currency names of the same languages, such as `libras`.
 - `organization` knows company forms and school words of several languages, such as `GmbH` and `Universidade`.
