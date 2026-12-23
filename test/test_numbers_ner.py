@@ -125,8 +125,7 @@ class TestLiveExtraction(unittest.TestCase):
 
     def test_zero(self):
         results = _entities("zero people were there")
-        # ovos-number-parser may or may not treat "zero" as a word number;
-        # just ensure no exception is raised.
+        self.assertEqual([(e.value, e.data["number"]) for e in results], [("zero", "0")])
 
     # --- large numbers ---
 
