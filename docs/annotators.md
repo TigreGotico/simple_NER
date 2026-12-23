@@ -70,6 +70,7 @@ The modules also export `DateTimeNER` and `TimedeltaNER` for `TemporalNER`, and 
   A single capital word at the start of a sentence gets confidence 0.55, under the default threshold of 0.65.
 - `temporal` reads the first date expression and the first duration that `chronologia` finds.
   It drops a result without a time keyword or an ordinal, such as `2025-06-01`. Use `date` for that.
+  `ovos-date-parser` writes the `spoken` field.
 - Without `anchor_date`, `temporal` counts from the time when you make the annotator.
 - `numbers` does not return digits.
 - `currency` can cut a written name short: it returns `20 eur` for `20 euros`.

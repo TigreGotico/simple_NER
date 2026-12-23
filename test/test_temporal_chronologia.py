@@ -82,6 +82,19 @@ NUMBERS = [
     ("pt-pt", "tenho trezentas maçãs", "trezentas", "300"),
 ]
 
+# 2025-12-25 is a Thursday. chronologia.spoken has no writer for Greek, Persian
+# and Hungarian.
+SPOKEN = [
+    ("es-es", "el 25 de diciembre", "relative_date", "jueves, veinticinco de diciembre"),
+    ("pt-pt", "no dia 25 de dezembro", "relative_date", "quinta-feira, vinte e cinco de dezembro"),
+    ("en-us", "wait five minutes", "duration", "five minutes"),
+    ("el-gr", "θα σε δω αύριο", "relative_date", "αύριο"),
+    ("fa-ir", "فردا می بینمت", "relative_date", "فردا"),
+    ("fa-ir", "دو روز صبر کن", "duration", "دو روز"),
+    ("hu-hu", "holnap találkozunk", "relative_date", "holnap"),
+    ("hu-hu", "egy óra", "duration", "egy óra"),
+]
+
 
 def _entities(text, lang, entity_type):
     ner = TemporalNER(anchor_date=ANCHOR, lang=lang)
@@ -98,6 +111,11 @@ def test_date_value_and_instant(lang, text, value, iso):
 def test_duration_value_and_length(lang, text, value, seconds):
     found = _entities(text, lang, "duration")
     assert [(e.value, e.data["total_seconds"]) for e in found] == [(value, seconds)]
+
+
+@pytest.mark.parametrize("lang,text,entity_type,spoken", SPOKEN)
+def test_spoken_form(lang, text, entity_type, spoken):
+    assert [e.data["spoken"] for e in _entities(text, lang, entity_type)] == [spoken]
 
 
 @pytest.mark.parametrize("lang,text,value,number", NUMBERS)
