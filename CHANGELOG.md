@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.3a3](https://github.com/TigreGotico/simple_NER/tree/0.9.3a3) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.3a2...0.9.3a3)
+
+**Merged pull requests:**
+
+- test: assert the spoken dates and durations by language [\#38](https://github.com/TigreGotico/simple_NER/pull/38) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.3a2](https://github.com/TigreGotico/simple_NER/tree/0.9.3a2) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.3a1...0.9.3a2)
