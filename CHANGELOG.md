@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.4a1](https://github.com/TigreGotico/simple_NER/tree/0.9.4a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.3a3...0.9.4a1)
+
+**Merged pull requests:**
+
+- fix: write the spoken forms with chronologia, drop ovos-date-parser [\#40](https://github.com/TigreGotico/simple_NER/pull/40) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.3a3](https://github.com/TigreGotico/simple_NER/tree/0.9.3a3) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.3a2...0.9.3a3)
