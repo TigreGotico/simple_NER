@@ -82,17 +82,65 @@ NUMBERS = [
     ("pt-pt", "tenho trezentas maçãs", "trezentas", "300"),
 ]
 
-# 2025-12-25 is a Thursday. chronologia.spoken has no writer for Greek, Persian
-# and Hungarian.
+# 2025-12-25 is a Thursday and 2025-06-23 is the Monday after the anchor.
 SPOKEN = [
     ("es-es", "el 25 de diciembre", "relative_date", "jueves, veinticinco de diciembre"),
     ("pt-pt", "no dia 25 de dezembro", "relative_date", "quinta-feira, vinte e cinco de dezembro"),
-    ("en-us", "wait five minutes", "duration", "five minutes"),
+    ("en-us", "on december 25th 2027", "relative_date", "Saturday, December twenty-fifth twenty twenty-seven"),
+    ("ast-es", "vémonos el llunes", "relative_date", "llunes, ventitrés de xunu"),
+    ("ca-es", "ens veiem dilluns", "relative_date", "dilluns, vint-i-tres de juny"),
+    ("cs-cz", "příští pondělí", "relative_date", "pondělí dvacátého třetího června"),
+    ("da-dk", "vi ses på mandag", "relative_date", "mandag den treogtyvende juni"),
+    ("de-de", "wir sehen uns am Montag", "relative_date", "Montag, dreiundzwanzigster Juni"),
+    ("el-gr", "τα λέμε τη Δευτέρα", "relative_date", "Δευτέρα, είκοσι τρεις Ιουνίου"),
+    ("en-us", "see you on monday", "relative_date", "Monday, June twenty-third"),
+    ("fr-fr", "on se voit lundi", "relative_date", "lundi vingt-trois juin"),
+    ("gl-es", "vémonos o luns", "relative_date", "luns, vinte e tres de xuño"),
+    ("it-it", "ci vediamo lunedì", "relative_date", "lunedì, ventitré giugno"),
+    ("nl-nl", "tot maandag", "relative_date", "maandag, drieëntwintig juni"),
+    ("pl-pl", "do zobaczenia w poniedziałek", "relative_date", "poniedziałek, dwudziestego trzeciego czerwca"),
+    ("ro-ro", "ne vedem luni", "relative_date", "luni, douăzeci și trei iunie"),
+    ("ru-ru", "увидимся в понедельник", "relative_date", "понедельник, двадцать третье июня"),
+    ("sv-se", "vi ses på måndag", "relative_date", "måndag tjugotredje juni"),
+    ("tr-tr", "pazartesi görüşürüz", "relative_date", "yirmi üç Haziran Pazartesi"),
+    ("uk-ua", "побачимося в понеділок", "relative_date", "понеділок, двадцять третє червня"),
+    ("en-us", "it was yesterday", "relative_date", "yesterday"),
+    ("en-us", "it is today", "relative_date", "today"),
     ("el-gr", "θα σε δω αύριο", "relative_date", "αύριο"),
+    ("eu-es", "bihar ikusiko gara", "relative_date", "bihar"),
     ("fa-ir", "فردا می بینمت", "relative_date", "فردا"),
-    ("fa-ir", "دو روز صبر کن", "duration", "دو روز"),
     ("hu-hu", "holnap találkozunk", "relative_date", "holnap"),
+    ("en-us", "wait five minutes", "duration", "five minutes"),
+    ("en-us", "it takes an hour and a half", "duration", "one hour thirty minutes"),
+    ("an-es", "tarda dos horas", "duration", "dos horas"),
+    ("ast-es", "tarda una hora", "duration", "una hora"),
+    ("ca-es", "dura una hora", "duration", "una hora"),
+    ("cs-cz", "trvá to jedna hodina", "duration", "jedna hodina"),
+    ("da-dk", "det tager fem minutter", "duration", "fem minutter"),
+    ("de-de", "das dauert zwei Stunden", "duration", "zwei Stunden"),
+    ("el-gr", "περίμενε μία ώρα", "duration", "μία ώρα"),
+    ("es-es", "tarda dos horas", "duration", "dos horas"),
+    ("eu-es", "itxaron bost minutu", "duration", "bost minutu"),
+    ("fa-ir", "دو روز صبر کن", "duration", "دو روز"),
+    ("fr-fr", "ça dure deux heures", "duration", "deux heures"),
+    ("gl-es", "tarda dúas horas", "duration", "dúas horas"),
     ("hu-hu", "egy óra", "duration", "egy óra"),
+    ("it-it", "aspetta un minuto", "duration", "un minuto"),
+    ("nl-nl", "het duurt twee uur", "duration", "twee uur"),
+    ("pl-pl", "to trwa jedna godzina", "duration", "jedna godzina"),
+    ("pt-pt", "demora duas horas", "duration", "duas horas"),
+    ("ro-ro", "durează o oră", "duration", "o oră"),
+    ("ru-ru", "подожди один час", "duration", "один час"),
+    ("sv-se", "vänta fem minuter", "duration", "fem minuter"),
+    ("tr-tr", "beş dakika bekle", "duration", "beş dakika"),
+    ("uk-ua", "це триває одна година", "duration", "одна година"),
+]
+
+# chronologia reads these languages and does not write the form.
+NOT_SPOKEN = [
+    ("lt-lt", "susitiksime rytoj", "relative_date", "rytoj"),
+    ("lt-lt", "trunka viena valanda", "duration", "viena valanda"),
+    ("mwl-pt", "spera cinco minutos", "duration", "cinco minutos"),
 ]
 
 
@@ -116,6 +164,12 @@ def test_duration_value_and_length(lang, text, value, seconds):
 @pytest.mark.parametrize("lang,text,entity_type,spoken", SPOKEN)
 def test_spoken_form(lang, text, entity_type, spoken):
     assert [e.data["spoken"] for e in _entities(text, lang, entity_type)] == [spoken]
+
+
+@pytest.mark.parametrize("lang,text,entity_type,value", NOT_SPOKEN)
+def test_no_spoken_field_without_a_writer(lang, text, entity_type, value):
+    found = _entities(text, lang, entity_type)
+    assert [(e.value, "spoken" in e.data) for e in found] == [(value, False)]
 
 
 @pytest.mark.parametrize("lang,text,value,number", NUMBERS)
