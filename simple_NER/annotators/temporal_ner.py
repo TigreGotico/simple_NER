@@ -4,17 +4,18 @@ This module provides extraction of temporal expressions including:
 - Relative dates (tomorrow, next Monday, december 5th)
 - Durations (5 minutes, 2 hours, 3 days)
 
-Requires: chronologia, ovos-date-parser (for the spoken forms)
+Requires: chronologia
 """
 from __future__ import annotations
 
 import pathlib
 import re
 from collections.abc import Generator
+from contextlib import suppress
 from datetime import datetime
 
 from chronologia import extract_duration, extract_timespan
-from ovos_date_parser import nice_date, nice_duration
+from chronologia.spoken import UnsupportedForm, spoken_date, spoken_duration
 
 from simple_NER import Entity
 from simple_NER.annotators.base import BaseAnnotator
@@ -56,7 +57,8 @@ class TemporalNER(BaseAnnotator):
 
     Language support: every language chronologia has a locale for. Pass a
     BCP-47 tag (e.g. ``"de-de"``, ``"pt-pt"``, ``"es-es"``). Defaults to
-    ``"en-us"``.
+    ``"en-us"``. The ``spoken`` field is there for each locale that
+    ``chronologia.spoken`` writes. In the others the entity has no such field.
 
     This annotator combines both datetime and duration extraction in a
     single class, as they share common infrastructure (text normalization,
@@ -166,8 +168,20 @@ class TemporalNER(BaseAnnotator):
                         "hour": date.hour,
                         "minute": date.minute,
                         "year": date.year,
-                        "spoken": nice_date(date, self.lang, now=self.anchor_date),
                     }
+                    # The writer needs the year for "tomorrow". In another date
+                    # the year of the anchor is not said.
+                    near = abs((date.date() - self.anchor_date.date()).days) <= 1
+                    with suppress(UnsupportedForm):
+                        data["spoken"] = spoken_date(
+                            self.lang,
+                            weekday=date.weekday(),
+                            day=date.day,
+                            month=date.month,
+                            year=date.year if near or date.year != self.anchor_date.year else None,
+                            now=self.anchor_date,
+                            standalone=True,
+                        )
                     yield Entity(
                         value,
                         "relative_date",
@@ -215,8 +229,9 @@ class TemporalNER(BaseAnnotator):
                         "seconds": delta_result.seconds,
                         "microseconds": delta_result.microseconds,
                         "total_seconds": delta_result.total_seconds(),
-                        "spoken": nice_duration(delta_result.total_seconds(), self.lang).strip(),
                     }
+                    with suppress(UnsupportedForm):
+                        data["spoken"] = spoken_duration(self.lang, delta_result)
                     yield Entity(
                         value,
                         "duration",
