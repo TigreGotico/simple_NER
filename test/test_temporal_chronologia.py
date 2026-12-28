@@ -97,7 +97,7 @@ SPOKEN = [
     ("fr-fr", "on se voit lundi", "relative_date", "lundi vingt-trois juin"),
     ("gl-es", "vémonos o luns", "relative_date", "luns, vinte e tres de xuño"),
     ("it-it", "ci vediamo lunedì", "relative_date", "lunedì, ventitré giugno"),
-    ("nl-nl", "tot maandag", "relative_date", "maandag, drieëntwintig juni"),
+    ("nl-nl", "we zien elkaar maandag", "relative_date", "maandag, drieëntwintig juni"),
     ("pl-pl", "do zobaczenia w poniedziałek", "relative_date", "poniedziałek, dwudziestego trzeciego czerwca"),
     ("ro-ro", "ne vedem luni", "relative_date", "luni, douăzeci și trei iunie"),
     ("ru-ru", "увидимся в понедельник", "relative_date", "понедельник, двадцать третье июня"),
