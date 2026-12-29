@@ -14,7 +14,7 @@ from collections.abc import Generator
 from contextlib import suppress
 from datetime import datetime
 
-from chronologia import extract_duration, extract_timespan
+from chronologia import DateSpan, extract_duration, extract_timespan, extract_timespans, moment
 from chronologia.spoken import UnsupportedForm, spoken_date, spoken_duration
 
 from simple_NER import Entity
@@ -157,8 +157,8 @@ class TemporalNER(BaseAnnotator):
 
                 # Re-extract to get accurate date for this specific value
                 span_result = extract_timespan(value, self.lang, self.anchor_date)
-                if span_result and span_result.span.start_datetime:
-                    date = span_result.span.start_datetime
+                date = self._instant(value, span_result.span) if span_result else None
+                if date:
                     data = {
                         "timestamp": date.timestamp(),
                         "isoformat": date.isoformat(),
@@ -189,6 +189,15 @@ class TemporalNER(BaseAnnotator):
                         confidence=self.confidence,
                         data=data,
                     )
+
+    def _instant(self, value: str, span: DateSpan) -> datetime | None:
+        """Return the instant that ``value`` names, or None outside datetime."""
+        # "until friday" runs from the anchor, and the day it names is the
+        # mention "friday".
+        if span.start_datetime == self.anchor_date.replace(tzinfo=None):
+            for mention in extract_timespans(value, self.lang, self.anchor_date):
+                span = mention.span
+        return moment(span, self.anchor_date)
 
     def _extract_duration_entities(
         self, text: str
