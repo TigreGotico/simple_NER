@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.5a1](https://github.com/TigreGotico/simple_NER/tree/0.9.5a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.4a1...0.9.5a1)
+
+**Merged pull requests:**
+
+- fix: "until friday" is the friday and a part of the day is its middle [\#43](https://github.com/TigreGotico/simple_NER/pull/43) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.4a1](https://github.com/TigreGotico/simple_NER/tree/0.9.4a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/simple_NER/compare/0.9.3a3...0.9.4a1)
