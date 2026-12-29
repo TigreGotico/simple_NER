@@ -51,6 +51,8 @@ PARTS_OF_THE_DAY = [
     ("en-us", "see you tonight", (10, 30), "tonight", "2025-06-18T22:30:00"),
     ("en-us", "see you tonight", (22, 0), "tonight", "2025-06-18T22:30:00"),
     ("en-us", "see you tonight", (23, 15), "tonight", "2025-06-18T23:15:00"),
+    ("en-us", "meeting tomorrow at 6 pm for 3 hours", (10, 30), "tomorrow at 6 pm for 3 hours",
+     "2025-06-19T18:00:00"),
     ("en-us", "see you tomorrow at noon", (10, 30), "tomorrow at noon", "2025-06-19T12:00:00"),
     ("pt-pt", "amanhã de manhã há reunião", (10, 30), "amanhã de manhã", "2025-06-19T09:00:00"),
     ("de-de", "wir sehen uns morgen abend", (10, 30), "morgen abend", "2025-06-19T21:00:00"),

@@ -197,7 +197,7 @@ class TemporalNER(BaseAnnotator):
         if span.start_datetime == self.anchor_date.replace(tzinfo=None):
             for mention in extract_timespans(value, self.lang, self.anchor_date):
                 span = mention.span
-        return moment(span, self.lang, self.anchor_date)
+        return moment(span, self.anchor_date)
 
     def _extract_duration_entities(
         self, text: str
