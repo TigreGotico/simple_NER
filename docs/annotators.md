@@ -70,6 +70,8 @@ The modules also export `DateTimeNER` and `TimedeltaNER` for `TemporalNER`, and 
   A single capital word at the start of a sentence gets confidence 0.55, under the default threshold of 0.65.
 - `temporal` reads the first date expression and the first duration that `chronologia` finds.
   It drops a result without a time keyword or an ordinal, such as `2025-06-01`. Use `date` for that.
+  The date of "until friday" is the friday. The date of a part of the day is its middle: "tomorrow morning" is 09:00 in English.
+  "tonight" said after that middle gives the anchor.
   `chronologia` writes the `spoken` field. In a language without a writer the entity has no such field.
 - Without `anchor_date`, `temporal` counts from the time when you make the annotator.
 - `numbers` does not return digits.

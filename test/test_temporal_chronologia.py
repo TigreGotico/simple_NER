@@ -4,7 +4,7 @@ Dates and durations are read with chronologia. The anchor is Wednesday
 2025-06-18 10:30, so every expected instant is date arithmetic on it. The
 entity value is the words of the sentence the reader consumed.
 """
-from datetime import datetime
+from datetime import datetime, timezone
 
 import pytest
 
@@ -43,6 +43,27 @@ DATES = [
     ("pt-pt", "amanhã às três da tarde", "amanhã às três da tarde", "2025-06-19T15:00:00"),
     ("pt-pt", "no dia 25 de dezembro às 15h", "no dia 25 de dezembro às 15h", "2025-12-25T15:00:00"),
     ("pt-pt", "no dia vinte e cinco de dezembro", "no dia vinte e cinco de dezembro", DEC_25),
+]
+
+# (language, sentence, hour and minute of the anchor on 2025-06-18, value, instant)
+PARTS_OF_THE_DAY = [
+    ("en-us", "see you tomorrow morning", (10, 30), "tomorrow morning", "2025-06-19T09:00:00"),
+    ("en-us", "see you tonight", (10, 30), "tonight", "2025-06-18T22:30:00"),
+    ("en-us", "see you tonight", (22, 0), "tonight", "2025-06-18T22:30:00"),
+    ("en-us", "see you tonight", (23, 15), "tonight", "2025-06-18T23:15:00"),
+    ("en-us", "see you tomorrow at noon", (10, 30), "tomorrow at noon", "2025-06-19T12:00:00"),
+    ("pt-pt", "amanhã de manhã há reunião", (10, 30), "amanhã de manhã", "2025-06-19T09:00:00"),
+    ("de-de", "wir sehen uns morgen abend", (10, 30), "morgen abend", "2025-06-19T21:00:00"),
+    ("fr-fr", "on se voit demain matin", (10, 30), "demain matin", "2025-06-19T08:00:00"),
+]
+
+# 2025-06-20 is the Friday after the anchor.
+UNTIL = [
+    ("en-us", "until friday the shop is closed", "until friday", "2025-06-20T00:00:00"),
+    ("en-us", "the shop is closed until friday", "friday", "2025-06-20T00:00:00"),
+    ("en-us", "until tomorrow morning the shop is closed", "until tomorrow morning", "2025-06-19T09:00:00"),
+    ("de-de", "bis Freitag geschlossen", "bis Freitag", "2025-06-20T00:00:00"),
+    ("pt-pt", "até sexta-feira está fechado", "até sexta-feira", "2025-06-20T00:00:00"),
 ]
 
 MINUTE, HOUR, DAY = 60, 3600, 86400
@@ -153,6 +174,22 @@ def _entities(text, lang, entity_type):
 def test_date_value_and_instant(lang, text, value, iso):
     found = _entities(text, lang, "relative_date")
     assert [(e.value, e.data["isoformat"]) for e in found] == [(value, iso)]
+
+
+@pytest.mark.parametrize("lang,text,clock,value,iso", PARTS_OF_THE_DAY)
+def test_a_part_of_the_day_is_its_middle(lang, text, clock, value, iso):
+    ner = TemporalNER(anchor_date=datetime(2025, 6, 18, *clock), lang=lang)
+    found = [e for e in ner.extract_entities(text) if e.entity_type == "relative_date"]
+    assert [(e.value, e.data["isoformat"]) for e in found] == [(value, iso)]
+
+
+@pytest.mark.parametrize("lang,text,value,iso", UNTIL)
+def test_until_gives_the_day_that_it_names(lang, text, value, iso):
+    anchor = datetime(2025, 6, 18, 10, 30, 12, 345678)
+    for start in (anchor, anchor.replace(tzinfo=timezone.utc)):
+        ner = TemporalNER(anchor_date=start, lang=lang)
+        found = [e for e in ner.extract_entities(text) if e.entity_type == "relative_date"]
+        assert [(e.value, e.data["isoformat"]) for e in found] == [(value, iso)]
 
 
 @pytest.mark.parametrize("lang,text,value,seconds", DURATIONS)
